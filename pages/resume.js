@@ -5,8 +5,7 @@ import { useRouter } from "next/router";
 import { FiPrinter } from "react-icons/fi";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-// Data
-import data from "../data/portfolio.json";
+import { useContent } from "../lib/i18n";
 
 const toBullets = (bullets) => {
   if (Array.isArray(bullets)) return bullets;
@@ -16,6 +15,7 @@ const toBullets = (bullets) => {
 
 const Resume = () => {
   const router = useRouter();
+  const { data, t, locale } = useContent();
   const { resume, showResume, resume_name } = data;
 
   useEffect(() => {
@@ -29,7 +29,7 @@ const Resume = () => {
   return (
     <div className="relative">
       <Head>
-        <title>{`${resume_name} | Resume`}</title>
+        <title>{`${resume_name} | ${t.resume.title}`}</title>
         <meta name="description" content={resume.description} />
         <link rel="icon" href="/images/download-modified.png" />
       </Head>
@@ -39,7 +39,7 @@ const Resume = () => {
         <main className="wrap">
           <div className="cv-toolbar">
             <button type="button" className="btn btn-ghost btn-sm" onClick={() => window.print()}>
-              <FiPrinter size={15} /> Print / Save as PDF
+              <FiPrinter size={15} /> {t.resume.print}
             </button>
           </div>
 
@@ -57,12 +57,12 @@ const Resume = () => {
             </div>
 
             <section className="cv-section">
-              <h2 className="cv-h">Summary</h2>
+              <h2 className="cv-h">{t.resume.summary}</h2>
               <p className="cv-p">{resume.description}</p>
             </section>
 
             <section className="cv-section">
-              <h2 className="cv-h">Skills</h2>
+              <h2 className="cv-h">{t.resume.skills}</h2>
               <div className="stack">
                 {data.skills.map((g) => (
                   <div className="stack-row" key={g.group}>
@@ -76,7 +76,7 @@ const Resume = () => {
             </section>
 
             <section className="cv-section">
-              <h2 className="cv-h">Experience</h2>
+              <h2 className="cv-h">{t.resume.experience}</h2>
               <div className="xp">
                 {resume.experiences.map((x) => (
                   <div className="xp-row" key={x.id}>
@@ -98,7 +98,7 @@ const Resume = () => {
             </section>
 
             <section className="cv-section">
-              <h2 className="cv-h">Projects</h2>
+              <h2 className="cv-h">{t.resume.projects}</h2>
               <div className="xp">
                 {data.featured.map((f) => (
                   <div className="xp-row" key={f.id}>
@@ -115,7 +115,7 @@ const Resume = () => {
             </section>
 
             <section className="cv-section">
-              <h2 className="cv-h">Education & Languages</h2>
+              <h2 className="cv-h">{t.resume.education}</h2>
               <div className="xp">
                 <div className="xp-row">
                   <div className="xp-when">{resume.education.universityDate}</div>
@@ -125,9 +125,9 @@ const Resume = () => {
                   </div>
                 </div>
                 <div className="xp-row">
-                  <div className="xp-when">Languages</div>
+                  <div className="xp-when">{t.resume.languages}</div>
                   <div className="cv-p" style={{ marginTop: 0 }}>
-                    {resume.spoken.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(", ")}
+                    {resume.spoken.map((l) => `${l.name} (${l.level.toLocaleLowerCase(locale)})`).join(", ")}
                   </div>
                 </div>
               </div>

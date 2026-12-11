@@ -1,13 +1,14 @@
 import React from "react";
-import data from "../../data/portfolio.json";
+import { useContent } from "../../lib/i18n";
 
 const Footer = () => {
+  const { data, t } = useContent();
   return (
     <footer className="wrap footer">
       <span>
         © {new Date().getFullYear()} {data.resume_name}
       </span>
-      <span>No cookies. This site only counts anonymous visits.</span>
+      <span>{t.footer.privacy}</span>
       <span className="mono">{data.location || "Istanbul"}</span>
     </footer>
   );

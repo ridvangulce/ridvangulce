@@ -3,27 +3,23 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import React, { useEffect, useState } from "react";
 import { FiMenu, FiMoon, FiSun, FiX } from "react-icons/fi";
-// Local Data
-import data from "../../data/portfolio.json";
+import { rememberLocale, useContent } from "../../lib/i18n";
 
-const SECTIONS = [
-  { id: "focus", label: "Focus" },
-  { id: "experience", label: "Experience" },
-  { id: "work", label: "Work" },
-  { id: "stack", label: "Stack" },
-];
+const SECTIONS = ["focus", "experience", "work", "stack"];
 
 // handleWorkScroll / handleAboutScroll / isBlog are accepted for the older
 // pages that still pass them; navigation now uses plain anchors.
 const Header = () => {
   const router = useRouter();
+  const { data, t, locale } = useContent();
+  const other = locale === "tr" ? "en" : "tr";
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [stuck, setStuck] = useState(false);
   const [open, setOpen] = useState(false);
 
   const onHome = router.pathname === "/";
-  const href = (id) => (onHome ? `#${id}` : `/#${id}`);
+  const href = (id) => (onHome ? `#${id}` : `${locale === "tr" ? "/tr" : ""}/#${id}`);
 
   useEffect(() => {
     setMounted(true);
@@ -39,50 +35,61 @@ const Header = () => {
     <header className={`nav ${stuck || open ? "is-stuck" : ""}`}>
       <div className="wrap nav-inner">
         <Link href="/">
-          <a className="brand" aria-label={`${data.resume_name}, home`}>
+          <a className="brand" aria-label={`${data.resume_name}, ${t.header.home}`}>
             <span className="brand-mark">{data.name}</span>
             <span>{data.resume_name}</span>
           </a>
         </Link>
 
         <nav className="nav-links" aria-label="Primary">
-          {SECTIONS.map((s) => (
-            <a key={s.id} className="nav-link" href={href(s.id)}>
-              {s.label}
+          {SECTIONS.map((id) => (
+            <a key={id} className="nav-link" href={href(id)}>
+              {t.nav[id]}
             </a>
           ))}
           {data.showBlog && (
             <Link href="/blog">
-              <a className="nav-link">Blog</a>
+              <a className="nav-link">{t.nav.blog}</a>
             </Link>
           )}
           {data.showResume && (
             <Link href="/resume">
-              <a className="nav-link">Resume</a>
+              <a className="nav-link">{t.nav.resume}</a>
             </Link>
           )}
         </nav>
 
         <div className="nav-actions">
+          <Link href={router.asPath} locale={other} scroll={false}>
+            <a
+              className="icon-btn lang-btn"
+              lang={other}
+              aria-label={t.header.switchLang}
+              title={t.header.switchLang}
+              onClick={() => rememberLocale(other)}
+            >
+              {t.header.otherLang}
+            </a>
+          </Link>
           {data.darkMode && (
             <button
               type="button"
               className="icon-btn"
               onClick={() => setTheme(isDark ? "light" : "dark")}
-              aria-label={mounted && isDark ? "Switch to light theme" : "Switch to dark theme"}
+              aria-label={mounted && isDark ? t.header.toLight : t.header.toDark}
             >
               {mounted && isDark ? <FiSun size={17} /> : <FiMoon size={17} />}
             </button>
           )}
-          <a className="btn btn-primary btn-sm" href={href("contact")}>
-            Contact
+          <a className="btn btn-primary btn-sm nav-contact" href={href("contact")}>
+            {t.nav.contact}
           </a>
           <button
             type="button"
             className="icon-btn menu-btn"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={open ? t.header.closeMenu : t.header.openMenu}
           >
             {open ? <FiX size={18} /> : <FiMenu size={18} />}
           </button>
@@ -91,21 +98,24 @@ const Header = () => {
 
       {open && (
         <nav className="mobile-menu" aria-label="Mobile">
-          {SECTIONS.map((s) => (
-            <a key={s.id} href={href(s.id)} onClick={() => setOpen(false)}>
-              {s.label}
+          {SECTIONS.map((id) => (
+            <a key={id} href={href(id)} onClick={() => setOpen(false)}>
+              {t.nav[id]}
             </a>
           ))}
           {data.showBlog && (
             <Link href="/blog">
-              <a onClick={() => setOpen(false)}>Blog</a>
+              <a onClick={() => setOpen(false)}>{t.nav.blog}</a>
             </Link>
           )}
           {data.showResume && (
             <Link href="/resume">
-              <a onClick={() => setOpen(false)}>Resume</a>
+              <a onClick={() => setOpen(false)}>{t.nav.resume}</a>
             </Link>
           )}
+          <a href={href("contact")} onClick={() => setOpen(false)}>
+            {t.nav.contact}
+          </a>
         </nav>
       )}
     </header>

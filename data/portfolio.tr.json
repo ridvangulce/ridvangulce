@@ -1,0 +1,164 @@
+{
+  "headerTaglineOne": "Backend Mühendisi",
+  "role": "Backend Mühendisi",
+  "location": "İstanbul, Türkiye",
+  "stats": [
+    {
+      "label": "Yıl backend deneyimi",
+      "description": "Canlı ortamda PHP, Node.js ve SQL"
+    },
+    {
+      "label": "Müşteri sitesi",
+      "description": "Yönettiğim hosting altyapısında"
+    },
+    {
+      "label": "Pazaryeri",
+      "description": "Amazon SP-API, Trendyol, Hepsiburada, N11"
+    },
+    {
+      "label": "Yayındaki müşteri sitesi",
+      "description": "Biltek CMS üzerinde yayında olduğu doğrulandı, aşağıda listeli"
+    }
+  ],
+  "services": [
+    {
+      "title": "Pazaryeri entegrasyonları",
+      "description": "Amazon SP-API, Trendyol, Hepsiburada ve N11 ile sipariş, stok ve fiyat senkronizasyonu. Canlı mağazalar için geliştirip bakımını yapıyorum."
+    },
+    {
+      "title": "Ödeme ve ERP",
+      "description": "Ödeme altyapısı entegrasyonları ve ERP veri senkronizasyonu. Mağaza, muhasebe ve depo aynı veriyi görür."
+    },
+    {
+      "title": "Veritabanı ve SQL",
+      "description": "Ürün yoğun siteler ve büyük kataloglar için MySQL ve PostgreSQL üzerinde şema tasarımı ve sorgu optimizasyonu."
+    },
+    {
+      "title": "Hosting ve yayına alma",
+      "description": "100'den fazla müşteri sitesi için Windows Server, alan adı, DNS, SSL ve e-posta yönetimi. Eski PHP projelerini Git tabanlı yayına alma sürecine taşıyorum."
+    }
+  ],
+  "aboutpara": "PHP, Node.js ve SQL alanında 4 yılı aşkın deneyime sahip backend geliştiriciyim. E-ticaret ve kurumsal sitelerin backend tarafını geliştiriyorum; Amazon SP-API, Trendyol, Hepsiburada ve N11 pazaryeri entegrasyonları buna dahil. 100'den fazla müşteri sitesinin hosting altyapısını yönetiyor, proje kapsamını müşterilerle doğrudan görüşüyorum.",
+  "focusLede": "Proje kapsamını müşteriyle doğrudan konuşurum, sonra mağazanın arkasındaki her şeyi kurar ve çalıştırırım: entegrasyonlar, veri ve sunucular.",
+  "hero": {
+    "status": "Biltek'te Backend Mühendisi · İstanbul, uzaktan",
+    "titleLead": "E-ticaret için backend sistemleri,",
+    "titleAccent": "hep senkron.",
+    "intro": "Ben Rıdvan Gülçe. PHP, Node.js ve SQL ile 4 yılı aşkın süredir çalışan bir backend mühendisiyim. Amazon SP-API, Trendyol, Hepsiburada ve N11 ile pazaryeri entegrasyonları geliştiriyor, 100'den fazla müşteri sitesinin hosting altyapısını yönetiyorum."
+  },
+  "featured": [
+    {
+      "summary": "Büyük kataloglar için saf SQL ile yazılmış bir e-ticaret backend'i. Şema, indeksler ve keyset sayfalama EXPLAIN ANALYZE ile ayarlandı.",
+      "links": [
+        {
+          "label": "Kaynak kod"
+        }
+      ]
+    },
+    {
+      "summary": "JWT ve refresh token ile kimlik doğrulama yapan bir antrenman takip REST API'si.",
+      "links": [
+        {
+          "label": "Canlı"
+        },
+        {
+          "label": "Kaynak kod"
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "group": "Diller ve Backend"
+    },
+    {
+      "group": "Veritabanları",
+      "items": [
+        "MySQL",
+        "PostgreSQL",
+        "MongoDB",
+        "Veritabanı tasarımı",
+        "Sorgu optimizasyonu"
+      ]
+    },
+    {
+      "group": "Entegrasyonlar",
+      "items": [
+        "Amazon SP-API",
+        "Trendyol",
+        "Hepsiburada",
+        "N11",
+        "Ödeme altyapıları",
+        "ERP veri senkronizasyonu"
+      ]
+    },
+    {
+      "group": "Altyapı ve Araçlar"
+    }
+  ],
+  "resume": {
+    "tagline": "Backend Geliştirici | PHP, Node.js, SQL | E-ticaret ve Pazaryeri Entegrasyonları",
+    "description": "PHP, Node.js ve SQL alanında 4 yılı aşkın deneyime sahip backend geliştiriciyim. E-ticaret ve kurumsal sitelerin backend tarafını geliştiriyorum; Amazon SP-API, Trendyol, Hepsiburada ve N11 pazaryeri entegrasyonları buna dahil. 100'den fazla müşteri sitesinin hosting altyapısını yönetiyor, proje kapsamını müşterilerle doğrudan görüşüyorum.",
+    "experiences": [
+      {
+        "dates": "Oca 2026 – Günümüz",
+        "type": "Uzaktan",
+        "position": "Backend Mühendisi",
+        "location": "İstanbul",
+        "bullets": [
+          "Sipariş, stok ve fiyat senkronizasyonu için Amazon SP-API, Trendyol, Hepsiburada ve N11 pazaryeri entegrasyonlarını geliştiriyor ve bakımını yapıyorum",
+          "100'den fazla müşteri sitesinin hosting altyapısını yönetiyorum: Windows Server, alan adları, DNS, SSL ve e-posta",
+          "Eski PHP CMS projelerinin Git tabanlı sürüm kontrolüne ve yayına alma sürecine geçişini tasarlayıp uyguluyorum",
+          "Ödeme altyapısı ve ERP entegrasyonları geliştiriyor, ürün yoğun siteler için MySQL sorguları yazıp optimize ediyorum"
+        ]
+      },
+      {
+        "dates": "Eyl 2023 – Oca 2026",
+        "type": "Hibrit",
+        "position": "Backend Geliştirici",
+        "location": "İstanbul",
+        "bullets": [
+          "Şirketin kendi PHP CMS'i üzerinde e-ticaret ve kurumsal siteler için backend modülleri geliştirdim",
+          "Ödeme sağlayıcılarını ve üçüncü taraf servisleri entegre ettim; yeni özellikler için tablo tasarlayıp SQL yazdım",
+          "Yayındaki müşteri sitelerinde hataları ve destek taleplerini çözdüm"
+        ]
+      },
+      {
+        "dates": "Tem 2022 – Eyl 2023",
+        "type": "Uzaktan",
+        "position": "Backend Odaklı Full Stack Geliştirici",
+        "bullets": [
+          "Node.js ve Express ile REST API'ler, MongoDB ve MySQL şemaları, kimlik doğrulama akışları ve API entegrasyonları geliştirdim"
+        ]
+      },
+      {
+        "dates": "Oca 2022 – Ağu 2022",
+        "type": "Uzaktan",
+        "position": "Yazılım Geliştirici",
+        "bullets": [
+          "Unity, C#, performans optimizasyonu"
+        ]
+      },
+      {
+        "dates": "Nis 2021 – Eyl 2021",
+        "type": "Uzaktan",
+        "position": "Full Stack Geliştirici Stajyeri"
+      }
+    ],
+    "education": {
+      "universityName": "Atatürk Üniversitesi",
+      "universityDate": "Eyl 2026 – Haz 2028 (beklenen)",
+      "universityPara": "Önlisans, Bilgisayar Programcılığı"
+    },
+    "spoken": [
+      {
+        "name": "Türkçe",
+        "level": "Ana dil"
+      },
+      {
+        "name": "İngilizce",
+        "level": "Orta üstü"
+      }
+    ]
+  }
+}

@@ -5,10 +5,11 @@ import { FiArrowRight, FiArrowUpRight, FiGithub, FiLinkedin, FiMail, FiMapPin } 
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Reveal from "../components/Reveal";
-import SyncLog from "../components/SyncLog";
+import { IncidentAlert, PipelineCard, ShiftGame, useShiftGame } from "../components/OnCall";
 
-// Local Data
-import data from "../data/portfolio.json";
+import { useContent } from "../lib/i18n";
+
+const SITE_URL = "https://ridvangulce.vercel.app";
 
 const INITIAL_SITES = 12;
 
@@ -34,7 +35,9 @@ const toBullets = (bullets) => {
 };
 
 export default function Home() {
+  const { data, t } = useContent();
   const [showAll, setShowAll] = useState(false);
+  const game = useShiftGame();
   const sites = showAll ? data.projects : data.projects.slice(0, INITIAL_SITES);
 
   const { hero, resume } = data;
@@ -49,6 +52,8 @@ export default function Home() {
         <meta property="og:description" content={description} />
         <meta property="og:type" content="website" />
         <link rel="icon" href="/images/download-modified.png" />
+        <link rel="alternate" hrefLang="en" href={`${SITE_URL}/`} />
+        <link rel="alternate" hrefLang="tr" href={`${SITE_URL}/tr`} />
       </Head>
 
       <div className="backdrop" aria-hidden="true" />
@@ -70,11 +75,11 @@ export default function Home() {
               <p className="hero-intro rise rise-2">{hero.intro}</p>
               <div className="hero-cta rise rise-3">
                 <a className="btn btn-primary" href="#contact">
-                  Get in touch <FiArrowRight className="arrow" size={16} />
+                  {t.hero.contact} <FiArrowRight className="arrow" size={16} />
                 </a>
                 {data.showResume && (
                   <Link href="/resume">
-                    <a className="btn btn-ghost">View resume</a>
+                    <a className="btn btn-ghost">{t.hero.resume}</a>
                   </Link>
                 )}
               </div>
@@ -92,12 +97,12 @@ export default function Home() {
               </div>
             </div>
             <div className="rise rise-3">
-              <SyncLog />
+              <PipelineCard onPlay={game.play} incident={game.incident} />
             </div>
           </section>
 
           {/* Stats */}
-          <section className="wrap" aria-label="At a glance">
+          <section className="wrap" aria-label={t.stats.label}>
             <Reveal className="stats">
               {data.stats.map((s) => (
                 <div className="stat" key={s.label}>
@@ -112,8 +117,8 @@ export default function Home() {
           {/* Focus */}
           <section className="wrap section" id="focus">
             <Reveal className="section-head">
-              <span className="eyebrow">Focus</span>
-              <h2 className="section-title">The parts of a store customers never see.</h2>
+              <span className="eyebrow">{t.focus.eyebrow}</span>
+              <h2 className="section-title">{t.focus.title}</h2>
               <p className="section-lede">{data.focusLede || data.aboutpara}</p>
             </Reveal>
             <Reveal className="focus-grid">
@@ -130,16 +135,16 @@ export default function Home() {
           {/* Experience */}
           <section className="wrap section" id="experience">
             <Reveal className="section-head">
-              <span className="eyebrow">Experience</span>
-              <h2 className="section-title">Four years of shipping backend work.</h2>
+              <span className="eyebrow">{t.experience.eyebrow}</span>
+              <h2 className="section-title">{t.experience.title}</h2>
             </Reveal>
             <div className="xp">
               {resume.experiences.map((x, i) => (
                 <Reveal className="xp-row" key={x.id}>
                   <div>
                     <div className="xp-when">{x.dates}</div>
-                    {i === 0 && /present/i.test(x.dates) && (
-                      <span className="xp-current">current</span>
+                    {i === 0 && /present|günümüz/i.test(x.dates) && (
+                      <span className="xp-current">{t.experience.current}</span>
                     )}
                   </div>
                   <div>
@@ -161,8 +166,8 @@ export default function Home() {
           {/* Work */}
           <section className="wrap section" id="work">
             <Reveal className="section-head">
-              <span className="eyebrow">Work</span>
-              <h2 className="section-title">Projects I built to go deeper.</h2>
+              <span className="eyebrow">{t.work.eyebrow}</span>
+              <h2 className="section-title">{t.work.title}</h2>
             </Reveal>
             <div className="feat-grid">
               {data.featured.map((f, i) => (
@@ -204,10 +209,8 @@ export default function Home() {
             </div>
 
             <Reveal className="section-head" style={{ marginTop: 72 }}>
-              <h2 className="section-title">Client websites.</h2>
-              <p className="section-lede">
-                Live e-commerce and corporate sites running on Biltek&apos;s in-house CMS and hosting, which I develop and maintain.
-              </p>
+              <h2 className="section-title">{t.work.sitesTitle}</h2>
+              <p className="section-lede">{t.work.sitesLede}</p>
             </Reveal>
             <Reveal as="ul" className="sites">
               {sites.map((p, i) => (
@@ -233,7 +236,7 @@ export default function Home() {
                   aria-expanded={showAll}
                   onClick={() => setShowAll((v) => !v)}
                 >
-                  {showAll ? "Show fewer" : `Show all ${data.projects.length}`}
+                  {showAll ? t.work.showFewer : t.work.showAll(data.projects.length)}
                 </button>
               </div>
             )}
@@ -242,8 +245,8 @@ export default function Home() {
           {/* Stack */}
           <section className="wrap section" id="stack">
             <Reveal className="section-head">
-              <span className="eyebrow">Stack</span>
-              <h2 className="section-title">What I work with.</h2>
+              <span className="eyebrow">{t.stack.eyebrow}</span>
+              <h2 className="section-title">{t.stack.title}</h2>
             </Reveal>
             <Reveal className="stack">
               {data.skills.map((g) => (
@@ -261,7 +264,7 @@ export default function Home() {
             </Reveal>
             <Reveal className="duo">
               <div className="card">
-                <div className="card-label">Education</div>
+                <div className="card-label">{t.stack.education}</div>
                 <h3>{resume.education.universityPara}</h3>
                 <p>{resume.education.universityName}</p>
                 <p className="mono" style={{ fontSize: 13, marginTop: 6 }}>
@@ -269,7 +272,7 @@ export default function Home() {
                 </p>
               </div>
               <div className="card">
-                <div className="card-label">Languages</div>
+                <div className="card-label">{t.stack.languages}</div>
                 <div style={{ marginTop: 8 }}>
                   {resume.spoken.map((l) => (
                     <div className="lang-row" key={l.name}>
@@ -285,8 +288,8 @@ export default function Home() {
           {/* Contact */}
           <section className="wrap" id="contact">
             <Reveal className="contact">
-              <span className="eyebrow">Contact</span>
-              <h2 className="contact-title">Have a backend that needs to hold up?</h2>
+              <span className="eyebrow">{t.contact.eyebrow}</span>
+              <h2 className="contact-title">{t.contact.title}</h2>
               <div>
                 <a className="contact-mail" href={`mailto:${data.email}`}>
                   {data.email}
@@ -308,7 +311,7 @@ export default function Home() {
                   ))}
                 {data.showResume && (
                   <Link href="/resume">
-                    <a className="btn btn-ghost">Resume</a>
+                    <a className="btn btn-ghost">{t.contact.resume}</a>
                   </Link>
                 )}
               </div>
@@ -318,6 +321,9 @@ export default function Home() {
 
         <Footer />
       </div>
+
+      {game.alert && <IncidentAlert onAccept={game.play} onDismiss={game.dismiss} />}
+      {game.open && <ShiftGame onClose={game.close} onSolved={game.solved} />}
 
       {/* This button should not go into production */}
       {process.env.NODE_ENV === "development" && (

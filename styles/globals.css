@@ -18,6 +18,8 @@
   --accent: #b6ee5a;
   --accent-ink: #10130a;
   --accent-text: #3f7a12;
+  --danger: #c4323a;
+  --warn: #a86200;
   --grid: rgba(20, 22, 26, 0.045);
   --shadow: 0 1px 2px rgba(20, 22, 26, 0.04), 0 12px 32px -12px rgba(20, 22, 26, 0.12);
 
@@ -45,6 +47,8 @@
   --accent: #b6ee5a;
   --accent-ink: #10130a;
   --accent-text: #b6ee5a;
+  --danger: #ff6b6b;
+  --warn: #f5b041;
   --grid: rgba(255, 255, 255, 0.035);
   --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 24px 48px -24px rgba(0, 0, 0, 0.7);
 }
@@ -210,8 +214,26 @@ body {
   background: var(--surface);
 }
 
+.lang-btn {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
 .menu-btn {
   display: grid;
+}
+
+.brand {
+  white-space: nowrap;
+}
+
+/* On narrow phones the Contact link moves into the menu. */
+@media (max-width: 420px) {
+  .nav-actions .nav-contact {
+    display: none;
+  }
 }
 
 .mobile-menu {
@@ -518,6 +540,647 @@ body {
   }
   .log-time {
     visibility: hidden;
+  }
+}
+
+/* Pipeline map (hero card and game) */
+.oc-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 14px 12px 10px;
+}
+
+.oc-wire {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.oc-node rect {
+  fill: var(--surface-2);
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  transition: fill 0.3s ease, stroke 0.3s ease;
+}
+
+.oc-node text {
+  fill: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.oc-node.is-bad rect {
+  stroke: var(--danger);
+  stroke-width: 1.5;
+  fill: color-mix(in srgb, var(--danger) 14%, var(--surface));
+  animation: ocPulse 1.4s ease-in-out infinite;
+}
+
+.oc-node.is-warn rect {
+  stroke: var(--warn);
+  stroke-width: 1.5;
+  fill: color-mix(in srgb, var(--warn) 14%, var(--surface));
+  animation: ocPulse 1.4s ease-in-out infinite;
+}
+
+.oc-node.is-off {
+  opacity: 0.35;
+}
+
+@keyframes ocPulse {
+  50% {
+    stroke-opacity: 0.35;
+  }
+}
+
+.oc-dot.is-ok {
+  fill: var(--accent-text);
+}
+
+.oc-dot.is-bad {
+  fill: var(--danger);
+}
+
+.oc-dot.is-warn {
+  fill: var(--warn);
+}
+
+.oc-dot.is-muted {
+  fill: var(--faint);
+}
+
+.oc-log {
+  min-height: 108px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+
+.oc .term-foot {
+  align-items: center;
+}
+
+.oc-try {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--accent-text);
+}
+
+.oc-try:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Incident state of the hero card */
+.oc {
+  transition: border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.oc.is-incident {
+  border-color: color-mix(in srgb, var(--accent-text) 60%, var(--line));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-text) 12%, transparent), var(--shadow);
+  animation: ocShake 0.5s ease 1;
+}
+
+@keyframes ocShake {
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+
+.oc-alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--accent-text) 7%, var(--surface));
+  animation: ocAlertIn 0.45s ease both;
+}
+
+@keyframes ocAlertIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.play-badge {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-text) 14%, transparent);
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+
+.play-icon {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding-left: 2px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.play-icon::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent-text);
+  animation: ocPing 1.8s ease-out infinite;
+}
+
+@keyframes ocPing {
+  from {
+    transform: scale(0.8);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.oc-alert-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+.oc-alert-text b {
+  display: block;
+  margin-top: 5px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.oc-state {
+  color: var(--accent-text);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.log-err {
+  color: var(--danger);
+}
+
+/* Incident alert strip */
+.alertbar {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 8px 8px 8px 10px;
+  border: 1px solid color-mix(in srgb, var(--accent-text) 45%, var(--line-strong));
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-size: 14px;
+  transform: translateX(-50%);
+  animation: alertbarIn 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@keyframes alertbarIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -28px);
+  }
+}
+
+.alertbar-text {
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.alertbar-go {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: transform 0.15s ease;
+}
+
+.alertbar-go:hover {
+  transform: translateX(2px);
+}
+
+.alertbar-x {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: var(--muted);
+}
+
+.alertbar-x:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.game-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.game-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Game dialog */
+.game-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow-y: auto;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: gameFade 0.25s ease both;
+}
+
+@keyframes gameFade {
+  from {
+    opacity: 0;
+  }
+}
+
+.game {
+  width: min(600px, 100%);
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  outline: none;
+  animation: gameIn 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+
+@keyframes gameIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}
+
+.game-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 10px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.game-pips {
+  display: flex;
+  gap: 5px;
+}
+
+.game-pips i {
+  width: 18px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--line-strong);
+  transition: background-color 0.3s ease;
+}
+
+.game-pips i.is-now {
+  background: var(--text);
+}
+
+.game-pips i.is-done {
+  background: var(--accent-text);
+}
+
+.game-bar-label {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.game-map {
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.game-body {
+  min-height: 384px;
+  padding: 18px 22px 22px;
+  border-top: 1px solid var(--line);
+}
+
+.game-kicker.is-bad {
+  color: var(--danger);
+}
+
+.game-kicker.is-warn {
+  color: var(--warn);
+}
+
+.game-kicker.is-ok {
+  color: var(--accent-text);
+}
+
+.game-title {
+  margin-top: 4px;
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.game-text {
+  margin: 10px 0 0;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.game-body > .btn,
+.game-actions {
+  margin-top: 18px;
+}
+
+.game-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 16px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.game-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.game-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.game-legend i.is-ok {
+  background: var(--accent-text);
+}
+
+.game-legend i.is-warn {
+  background: var(--warn);
+}
+
+.game-legend i.is-bad {
+  background: var(--danger);
+}
+
+.game-q {
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.game-options {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.game-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: left;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.game-option:hover:not(:disabled) {
+  border-color: var(--text);
+  background: var(--surface-2);
+  transform: translateX(2px);
+}
+
+.game-option:disabled {
+  opacity: 0.45;
+  text-decoration: line-through;
+  cursor: default;
+}
+
+.game-option-key {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.game-choice {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 15px;
+}
+
+.game-choice span {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 12.5px;
+  color: var(--faint);
+}
+
+.game-wait {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.game-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--line-strong);
+  border-top-color: var(--accent-text);
+  border-radius: 50%;
+  animation: gameSpin 0.8s linear infinite;
+}
+
+@keyframes gameSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.game-result {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  animation: gameIn 0.3s ease both;
+}
+
+.game-result.is-ok {
+  border-color: color-mix(in srgb, var(--accent-text) 55%, var(--line));
+  background: color-mix(in srgb, var(--accent-text) 8%, var(--surface));
+}
+
+.game-result.is-bad {
+  border-color: color-mix(in srgb, var(--danger) 55%, var(--line));
+  background: color-mix(in srgb, var(--danger) 7%, var(--surface));
+}
+
+.game-result-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.game-result.is-ok .game-result-head {
+  color: var(--accent-text);
+}
+
+.game-result.is-bad .game-result-head {
+  color: var(--danger);
+}
+
+.game-result p {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.game-result .game-term {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.game-term b {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--text);
+}
+
+@media (max-width: 480px) {
+  .oc-node text {
+    font-size: 15px;
+  }
+  .alertbar {
+    top: 70px;
+    width: calc(100vw - 24px);
+    border-radius: 16px;
+    padding: 10px 8px 10px 10px;
+    font-size: 13.5px;
+  }
+  .alertbar-text {
+    flex: 1;
+  }
+  .oc-alert {
+    flex-wrap: wrap;
+  }
+  .game-backdrop {
+    padding: 8px;
+    place-items: start center;
+  }
+  .game-body {
+    min-height: 0;
+    padding: 16px 16px 18px;
+  }
+  .game-title {
+    font-size: 1.1875rem;
+  }
+  .game-text,
+  .game-option,
+  .game-result p {
+    font-size: 14.5px;
+  }
+  .game-bar-label {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oc-node rect,
+  .oc.is-incident,
+  .oc-alert,
+  .play-icon::after,
+  .alertbar,
+  .game,
+  .game-backdrop,
+  .game-result,
+  .game-spinner {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .alertbar,
+  .game-backdrop {
+    display: none !important;
   }
 }
 
