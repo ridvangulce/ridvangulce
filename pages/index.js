@@ -1,229 +1,332 @@
-import { useRef, useState } from "react";
-import Header from "../components/Header";
-import ServiceCard from "../components/ServiceCard";
-import Socials from "../components/Socials";
-import WorkCard from "../components/WorkCard";
-import WorkCardSkeleton from "../components/WorkCardSkeleton";
-import TechStack from "../components/TechStack";
-import AboutSection from "../components/AboutSection";
-import StatsSection from "../components/StatsSection";
-import ApiShowcase from "../components/ApiShowcase";
-import TabExpertise from "../components/TabExpertise";
-import { useIsomorphicLayoutEffect } from "../utils";
-import { stagger } from "../animations";
-import Footer from "../components/Footer";
+import { useState } from "react";
 import Head from "next/head";
-import Button from "../components/Button";
 import Link from "next/link";
-import Cursor from "../components/Cursor";
-import { SiNodedotjs, SiPhp, SiExpress, SiPostgresql, SiMysql, SiLaravel } from "react-icons/si";
+import { FiArrowRight, FiArrowUpRight, FiGithub, FiLinkedin, FiMail, FiMapPin } from "react-icons/fi";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
+import Reveal from "../components/Reveal";
+import SyncLog from "../components/SyncLog";
 
 // Local Data
 import data from "../data/portfolio.json";
 
+const INITIAL_SITES = 12;
+
+const hostOf = (url) => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch (e) {
+    return url;
+  }
+};
+
+const socialIcon = (title) => {
+  const t = title.toLowerCase();
+  if (t.includes("git")) return <FiGithub size={15} />;
+  if (t.includes("linked")) return <FiLinkedin size={15} />;
+  return <FiMail size={15} />;
+};
+
+const toBullets = (bullets) => {
+  if (Array.isArray(bullets)) return bullets;
+  if (typeof bullets === "string" && bullets.trim()) return bullets.split("\n");
+  return [];
+};
+
 export default function Home() {
-  //State
-  const [visibleProjects, setVisibleProjects] = useState(6);
-  const [projectsToShow, setProjectsToShow] = useState(
-    data.projects.slice(0, 6)
-  );
-  const [isLoading, setIsLoading] = useState(false);
+  const [showAll, setShowAll] = useState(false);
+  const sites = showAll ? data.projects : data.projects.slice(0, INITIAL_SITES);
 
-  // Ref
-  const workRef = useRef();
-  const aboutRef = useRef();
-  const textOne = useRef();
-  const textTwo = useRef();
-  const textThree = useRef();
-  const textFour = useRef();
-  // Handling Scroll
-  const handleWorkScroll = () => {
-    window.scrollTo({
-      top: workRef.current.offsetTop,
-      left: 0,
-      behavior: "smooth",
-    });
-  };
-
-  const handleAboutScroll = () => {
-    window.scrollTo({
-      top: aboutRef.current.offsetTop,
-      left: 0,
-      behavior: "smooth",
-    });
-  };
-
-  const showMoreProjects = () => {
-    setIsLoading(true);
-    const remainingProjects = data.projects.slice(visibleProjects);
-
-    // Show skeletons for 1 second, then load projects
-    setTimeout(() => {
-      setIsLoading(false);
-      setVisibleProjects(data.projects.length);
-
-      // Stagger adding actual projects
-      remainingProjects.forEach((project, index) => {
-        setTimeout(() => {
-          setProjectsToShow((prev) => [...prev, project]);
-        }, index * 200); // 200ms stagger
-      });
-    }, 1000);
-  };
-
-  useIsomorphicLayoutEffect(() => {
-    stagger(
-      [textOne.current, textTwo.current, textThree.current, textFour.current],
-      { y: 40, x: -10, transform: "scale(0.95) skew(10deg)" },
-      { y: 0, x: 0, transform: "scale(1)" }
-    );
-  }, []);
+  const { hero, resume } = data;
+  const description = data.aboutpara;
 
   return (
-    <div className={`relative ${data.showCursor && "cursor-none"}`}>
-      {data.showCursor && <Cursor />}
+    <div className="relative">
       <Head>
-        <title>{data.resume_name}</title>
+        <title>{`${data.resume_name} | ${data.role}`}</title>
+        <meta name="description" content={description} />
+        <meta property="og:title" content={`${data.resume_name} | ${data.role}`} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content="website" />
         <link rel="icon" href="/images/download-modified.png" />
       </Head>
 
-      <div className="gradient-circle"></div>
-      <div className="gradient-circle-bottom"></div>
+      <div className="backdrop" aria-hidden="true" />
 
-      <div className="container mx-auto mb-10">
-        <Header
-          handleWorkScroll={handleWorkScroll}
-          handleAboutScroll={handleAboutScroll}
-        />
-        <div className="hero-section laptop:mt-20 mt-10">
-          <div className="hero-content px-2 laptop:px-0">
-            {/* Friendly Greeting */}
-            <h2 ref={textOne} className="text-3xl laptop:text-4xl font-light text-text-secondary mb-4">
-              Hello 👋
-            </h2>
+      <div className="page">
+        <Header />
 
-            {/* Introduction */}
-            <h1 ref={textTwo} className="hero-title mb-6">
-              I&apos;m <span className="gradient-text-backend">{data.resume_name}</span> - Backend Developer
-            </h1>
-
-            {/* Location & Specialty */}
-            <p ref={textThree} className="hero-subtitle flex flex-col gap-2">
-              <span className="flex items-center gap-2">
-                <span className="text-2xl">📍</span>
-                <span>Based in Istanbul, Turkiye</span>
-              </span>
-              <span>Specialized in building scalable APIs and robust backend systems</span>
-            </p>
-
-            {/* Tech Quick Badges */}
-            <div className="tech-quick-badges" ref={textFour}>
-              <div className="tech-quick-badge">
-                <SiNodedotjs className="text-2xl" />
-                <span className="font-semibold">Node.js</span>
+        <main>
+          {/* Hero */}
+          <section className="wrap hero">
+            <div>
+              <div className="status rise">
+                <span className="status-dot" />
+                {hero.status}
               </div>
-              <div className="tech-quick-badge">
-                <SiPhp className="text-2xl" />
-                <span className="font-semibold">PHP</span>
+              <h1 className="hero-title rise rise-1">
+                {hero.titleLead} <span className="accent">{hero.titleAccent}</span>
+              </h1>
+              <p className="hero-intro rise rise-2">{hero.intro}</p>
+              <div className="hero-cta rise rise-3">
+                <a className="btn btn-primary" href="#contact">
+                  Get in touch <FiArrowRight className="arrow" size={16} />
+                </a>
+                {data.showResume && (
+                  <Link href="/resume">
+                    <a className="btn btn-ghost">View resume</a>
+                  </Link>
+                )}
               </div>
-              <div className="tech-quick-badge">
-                <SiExpress className="text-2xl" />
-                <span className="font-semibold">Express</span>
-              </div>
-              <div className="tech-quick-badge">
-                <SiLaravel className="text-2xl" />
-                <span className="font-semibold">Laravel</span>
-              </div>
-              <div className="tech-quick-badge">
-                <SiPostgresql className="text-2xl" />
-                <span className="font-semibold">PostgreSQL</span>
-              </div>
-              <div className="tech-quick-badge">
-                <SiMysql className="text-2xl" />
-                <span className="font-semibold">MySQL</span>
+              <div className="hero-meta rise rise-4">
+                <span className="inline-flex items-center gap-1.5">
+                  <FiMapPin size={15} /> {data.location}
+                </span>
+                {data.socials
+                  .filter((s) => !s.link.startsWith("mailto:"))
+                  .map((s) => (
+                    <a key={s.id} href={s.link} target="_blank" rel="noopener noreferrer">
+                      {socialIcon(s.title)} {s.title}
+                    </a>
+                  ))}
               </div>
             </div>
-
-            <Socials className="mt-6" />
-          </div>
-        </div>
-
-        {/* Stats Section */}
-        <div className="mt-20 laptop:mt-30">
-          <StatsSection stats={data.stats} />
-        </div>
-
-        {/* About Section - Moved up */}
-        <div ref={aboutRef}>
-          <AboutSection aboutpara={data.aboutpara} />
-        </div>
-
-        {/* API Showcase Section */}
-        <div className="mt-10 laptop:mt-30">
-          <ApiShowcase />
-        </div>
-
-        {/* Projects Section */}
-        <div className="mt-10 laptop:mt-30 p-2 laptop:p-0" ref={workRef}>
-          <div className="flex justify-between">
-            <h1 className="text-2xl text-bold">Projects</h1>
-            <p>Found {data.projects.length} Projects</p>
-          </div>
-
-          <div className="mt-5 laptop:mt-10 grid grid-cols-2 tablet:grid-cols-2 laptop:grid-cols-3 gap-3 mob:gap-4">
-            {projectsToShow.map((project, index) => (
-              <WorkCard
-                key={project.id}
-                img={project.imageSrc}
-                name={project.title}
-                description={project.description}
-                onClick={() => window.open(project.url)}
-                className={`transition-all transform duration-500 ease-out opacity-0 translate-y-5 ${index < visibleProjects ? "opacity-100 translate-y-0" : ""
-                  }`}
-              />
-            ))}
-
-            {/* Skeleton loaders */}
-            {isLoading && Array.from({ length: data.projects.length - visibleProjects }).map((_, i) => (
-              <WorkCardSkeleton key={`skeleton-${i}`} />
-            ))}
-          </div>
-
-          {/* Eğer gösterilen proje sayısı toplam projelerden azsa "More Projects" butonunu göster */}
-          {visibleProjects < data.projects.length && (
-            <div className="flex justify-center mt-5">
-              {" "}
-              {/* Butonu ortalamak için flex kullanıyoruz */}
-              <button
-                className="px-4 py-2 rounded-lg text-lg font-bold transition-all duration-500 bg-text-primary text-bg-primary hover:bg-bg-secondary hover:text-text-primary hover:scale-105"
-                onClick={showMoreProjects}
-              >
-                Show More Projects
-              </button>
+            <div className="rise rise-3">
+              <SyncLog />
             </div>
-          )}
-        </div>
+          </section>
 
-        {/* Expertise Section */}
-        <div className="mt-10 laptop:mt-30 p-2 laptop:p-0">
-          <div className="mt-5 tablet:m-10">
-            <TabExpertise services={data.services} />
-          </div>
-        </div>
+          {/* Stats */}
+          <section className="wrap" aria-label="At a glance">
+            <Reveal className="stats">
+              {data.stats.map((s) => (
+                <div className="stat" key={s.label}>
+                  <div className="stat-num">{s.number}</div>
+                  <div className="stat-label">{s.label}</div>
+                  <div className="stat-desc">{s.description}</div>
+                </div>
+              ))}
+            </Reveal>
+          </section>
 
-        {/* This button should not go into production */}
-        {process.env.NODE_ENV === "development" && (
-          <div className="fixed bottom-5 right-5">
-            <Link href="/edit">
-              <a>
-                <Button type="primary">Edit Data</Button>
-              </a>
-            </Link>
-          </div>
-        )}
+          {/* Focus */}
+          <section className="wrap section" id="focus">
+            <Reveal className="section-head">
+              <span className="eyebrow">Focus</span>
+              <h2 className="section-title">The parts of a store customers never see.</h2>
+              <p className="section-lede">{data.focusLede || data.aboutpara}</p>
+            </Reveal>
+            <Reveal className="focus-grid">
+              {data.services.map((s, i) => (
+                <article className="focus-card" key={s.id}>
+                  <span className="focus-idx">{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.description}</p>
+                </article>
+              ))}
+            </Reveal>
+          </section>
+
+          {/* Experience */}
+          <section className="wrap section" id="experience">
+            <Reveal className="section-head">
+              <span className="eyebrow">Experience</span>
+              <h2 className="section-title">Four years of shipping backend work.</h2>
+            </Reveal>
+            <div className="xp">
+              {resume.experiences.map((x, i) => (
+                <Reveal className="xp-row" key={x.id}>
+                  <div>
+                    <div className="xp-when">{x.dates}</div>
+                    {i === 0 && /present/i.test(x.dates) && (
+                      <span className="xp-current">current</span>
+                    )}
+                  </div>
+                  <div>
+                    <h3 className="xp-role">{x.position}</h3>
+                    <div className="xp-org">
+                      {[x.company, x.location, x.type].filter(Boolean).join(" · ")}
+                    </div>
+                    <ul className="xp-list">
+                      {toBullets(x.bullets).map((b, j) => (
+                        <li key={j}>{b}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </section>
+
+          {/* Work */}
+          <section className="wrap section" id="work">
+            <Reveal className="section-head">
+              <span className="eyebrow">Work</span>
+              <h2 className="section-title">Projects I built to go deeper.</h2>
+            </Reveal>
+            <div className="feat-grid">
+              {data.featured.map((f, i) => (
+                <Reveal as="article" className="feat" key={f.id} delay={i * 80}>
+                  <div className="feat-body">
+                    <h3>{f.title}</h3>
+                    <p>{f.summary}</p>
+                    <div className="tags">
+                      {f.stack.map((t) => (
+                        <span className="tag" key={t}>
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="feat-links">
+                      {f.links.map((l) => (
+                        <a
+                          key={l.url}
+                          className="text-link"
+                          href={l.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {l.label} <FiArrowUpRight size={14} />
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                  {f.snippet && (
+                    <div className="snippet">
+                      <div className="snippet-title">{f.snippetTitle}</div>
+                      <pre>
+                        <code>{f.snippet}</code>
+                      </pre>
+                    </div>
+                  )}
+                </Reveal>
+              ))}
+            </div>
+
+            <Reveal className="section-head" style={{ marginTop: 72 }}>
+              <h2 className="section-title">Client websites.</h2>
+              <p className="section-lede">
+                Live e-commerce and corporate sites running on Biltek&apos;s in-house CMS and hosting, which I develop and maintain.
+              </p>
+            </Reveal>
+            <Reveal as="ul" className="sites">
+              {sites.map((p, i) => (
+                <li key={p.id}>
+                  <a className="site-row" href={p.url} target="_blank" rel="noopener noreferrer">
+                    <span className="site-idx">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="site-name">{p.title}</span>
+                    <span className="site-host">{hostOf(p.url)}</span>
+                    <FiArrowUpRight className="site-go" size={18} />
+                    {p.imageSrc && (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img className="site-peek" src={p.imageSrc} alt="" loading="lazy" />
+                    )}
+                  </a>
+                </li>
+              ))}
+            </Reveal>
+            {data.projects.length > INITIAL_SITES && (
+              <div className="work-more">
+                <button
+                  type="button"
+                  className="btn btn-ghost"
+                  aria-expanded={showAll}
+                  onClick={() => setShowAll((v) => !v)}
+                >
+                  {showAll ? "Show fewer" : `Show all ${data.projects.length}`}
+                </button>
+              </div>
+            )}
+          </section>
+
+          {/* Stack */}
+          <section className="wrap section" id="stack">
+            <Reveal className="section-head">
+              <span className="eyebrow">Stack</span>
+              <h2 className="section-title">What I work with.</h2>
+            </Reveal>
+            <Reveal className="stack">
+              {data.skills.map((g) => (
+                <div className="stack-row" key={g.group}>
+                  <div className="stack-group">{g.group}</div>
+                  <div className="stack-items">
+                    {g.items.map((it) => (
+                      <span className="pill" key={it}>
+                        {it}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </Reveal>
+            <Reveal className="duo">
+              <div className="card">
+                <div className="card-label">Education</div>
+                <h3>{resume.education.universityPara}</h3>
+                <p>{resume.education.universityName}</p>
+                <p className="mono" style={{ fontSize: 13, marginTop: 6 }}>
+                  {resume.education.universityDate}
+                </p>
+              </div>
+              <div className="card">
+                <div className="card-label">Languages</div>
+                <div style={{ marginTop: 8 }}>
+                  {resume.spoken.map((l) => (
+                    <div className="lang-row" key={l.name}>
+                      <span>{l.name}</span>
+                      <span>{l.level}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+          </section>
+
+          {/* Contact */}
+          <section className="wrap" id="contact">
+            <Reveal className="contact">
+              <span className="eyebrow">Contact</span>
+              <h2 className="contact-title">Have a backend that needs to hold up?</h2>
+              <div>
+                <a className="contact-mail" href={`mailto:${data.email}`}>
+                  {data.email}
+                </a>
+              </div>
+              <div className="contact-actions">
+                {data.socials
+                  .filter((s) => !s.link.startsWith("mailto:"))
+                  .map((s) => (
+                    <a
+                      key={s.id}
+                      className="btn btn-ghost"
+                      href={s.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {socialIcon(s.title)} {s.title}
+                    </a>
+                  ))}
+                {data.showResume && (
+                  <Link href="/resume">
+                    <a className="btn btn-ghost">Resume</a>
+                  </Link>
+                )}
+              </div>
+            </Reveal>
+          </section>
+        </main>
 
         <Footer />
       </div>
+
+      {/* This button should not go into production */}
+      {process.env.NODE_ENV === "development" && (
+        <Link href="/edit">
+          <a className="btn btn-ghost btn-sm dev-edit" style={{ background: "var(--surface)" }}>
+            Edit data
+          </a>
+        </Link>
+      )}
     </div>
   );
 }

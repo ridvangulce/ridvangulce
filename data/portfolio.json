@@ -1,57 +1,63 @@
 {
     "name": "RG",
     "resume_name": "Rıdvan Gülçe",
-    "headerTaglineOne": "Backend Developer",
-    "headerTaglineTwo": "Building Scalable APIs",
-    "headerTaglineThree": "& Robust Backends",
-    "headerTaglineFour": "Node.js | PHP | PostgreSQL | Express",
+    "headerTaglineOne": "Backend Engineer",
+    "headerTaglineTwo": "Backend systems for e-commerce",
+    "headerTaglineThree": "that stay in sync.",
+    "headerTaglineFour": "PHP | Node.js | SQL",
     "showCursor": false,
     "showBlog": false,
     "darkMode": true,
     "showResume": true,
     "stats": [
         {
-            "number": "30+",
-            "label": "APIs Built",
-            "icon": "api",
-            "description": "RESTful endpoints in production"
-        },
-        {
-            "number": "12+",
-            "label": "Projects Delivered",
-            "icon": "project",
-            "description": "Corporate & E-commerce sites"
-        },
-        {
-            "number": "3+",
-            "label": "Years Experience",
+            "number": "4+",
+            "label": "Years in backend",
             "icon": "experience",
-            "description": "Backend development"
+            "description": "PHP, Node.js and SQL in production"
+        },
+        {
+            "number": "100+",
+            "label": "Client websites",
+            "icon": "project",
+            "description": "On hosting infrastructure I manage"
+        },
+        {
+            "number": "4",
+            "label": "Marketplaces",
+            "icon": "api",
+            "description": "Amazon SP-API, Trendyol, Hepsiburada, N11"
+        },
+        {
+            "number": "70",
+            "label": "Live client sites",
+            "icon": "project",
+            "description": "Verified live on the Biltek CMS, listed below"
         }
     ],
     "techStack": [
-        {
-            "name": "NodeJS",
-            "category": "Backend"
-        },
         {
             "name": "PHP",
             "category": "Backend"
         },
         {
-            "name": "Express",
+            "name": "Node.js",
             "category": "Backend"
         },
         {
-            "name": "Laravel",
+            "name": "Express.js",
             "category": "Backend"
         },
         {
-            "name": "PostgreSQL",
-            "category": "Database"
+            "name": "TypeScript",
+            "category": "Backend"
         },
         {
             "name": "MySQL",
+            "category": "Database"
+        },
+        {
+            "name": "PostgreSQL",
             "category": "Database"
         },
         {
@@ -59,7 +65,7 @@
             "category": "Database"
         },
         {
-            "name": "React.JS & Next.JS",
+            "name": "React",
             "category": "Frontend"
         }
     ],
@@ -83,195 +89,719 @@
     "projects": [
         {
             "id": "0",
-            "title": "Workout Note",
-            "description": "AI-Powered Workout Tracking",
-            "imageSrc": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop",
-            "url": "https://workout-note-rouge.vercel.app/"
+            "title": "Netes",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.netes.com.tr/"
         },
         {
             "id": "1",
-            "title": "Rampage",
-            "description": "E-commerce",
-            "imageSrc": "/images/mockups/rampage.png",
-            "url": "https://www.rampage.com.tr/"
+            "title": "Mira Çevre",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.miracevre.com/"
         },
         {
             "id": "2",
-            "title": "Viport",
-            "description": "E-commerce",
-            "imageSrc": "/images/mockups/viport.png",
-            "url": "http://demo.biltektasarim.com?site=transfer1"
+            "title": "Damak Çiftliği",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.damakciftligi.com.tr/"
         },
         {
             "id": "3",
-            "title": "ARC Water",
-            "description": "Corporate",
-            "imageSrc": "/images/mockups/arc_water.png",
-            "url": "https://www.arcwater.com.tr/"
+            "title": "Betex",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.betex.com.tr/"
         },
         {
             "id": "4",
-            "title": "NFA",
-            "description": "E-commerce",
-            "imageSrc": "/images/mockups/nfa.png",
-            "url": "http://demo.biltektasarim.com/?site=nfa"
+            "title": "Atapump",
+            "description": "",
+            "imageSrc": "/images/projects/atapump.png",
+            "url": "https://www.atapump.com/"
         },
         {
             "id": "5",
-            "title": "Dumanoğlu Energy",
-            "description": "Corporate",
-            "imageSrc": "/images/mockups/dumanoglu.png",
-            "url": "https://www.dumanogluenerji.com"
+            "title": "Pitane",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.pitane.com.tr/"
         },
         {
             "id": "6",
-            "title": "Hidea",
-            "description": "Corporate",
-            "imageSrc": "/images/mockups/hidea.png",
-            "url": "https://www.hidea.com.tr/tr"
+            "title": "Notos Eğitim",
+            "description": "",
+            "imageSrc": "/images/projects/notosegitim.png",
+            "url": "https://www.notosegitim.com/"
         },
         {
             "id": "7",
-            "title": "OXO Tracker",
-            "description": "Corporate",
-            "imageSrc": "/images/mockups/oxo_tracker.png",
-            "url": "https://www.oxotracker.com/"
+            "title": "Vega Enerji",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.vegaenerji.com.tr/"
         },
         {
             "id": "8",
-            "title": "Oxy Word Psa",
-            "description": "Corporate",
-            "imageSrc": "/images/mockups/oxy.png",
-            "url": "http://demo.biltektasarim.com/?site=medisam"
+            "title": "Sporplan",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.sporplan.com/"
         },
         {
             "id": "9",
+            "title": "Enhoş Toys",
+            "description": "Corporate",
+            "imageSrc": "/images/mockups/enhos_toys.png",
+            "url": "https://www.enhostoys.com.tr/"
+        },
+        {
+            "id": "10",
+            "title": "Nova Koltuk",
+            "description": "Corporate",
+            "imageSrc": "/images/mockups/novakoltuk.png",
+            "url": "https://www.novakoltuk.com/"
+        },
+        {
+            "id": "11",
             "title": "Carina Rugs",
             "description": "Corporate",
             "imageSrc": "/images/mockups/carina_rugs.png",
             "url": "https://www.carinarugs.com/"
         },
         {
-            "id": "10",
-            "title": "Carina",
-            "description": "Corporate",
-            "imageSrc": "/images/mockups/carina.png",
-            "url": "http://demo.biltektasarim.com/?site=carina"
-        },
-        {
-            "id": "11",
+            "id": "12",
             "title": "Duca Pump",
             "description": "Corporate",
             "imageSrc": "/images/mockups/duca_pump.png",
-            "url": "https://www.ducapump.com/tr"
-        },
-        {
-            "id": "12",
-            "title": "Enhoş Toys",
-            "description": "Corporate",
-            "imageSrc": "/images/mockups/enhos_toys.png",
-            "url": "https://www.enhostoys.com"
+            "url": "https://www.ducapump.com/"
         },
         {
             "id": "13",
-            "title": "Nova Koltuk",
+            "title": "OXO Tracker",
             "description": "Corporate",
-            "imageSrc": "/images/mockups/novakoltuk.png",
-            "url": "https://www.novakoltuk.com"
+            "imageSrc": "/images/mockups/oxo_tracker.png",
+            "url": "https://www.oxotracker.com/tr"
         },
         {
             "id": "14",
-            "title": "Gewhery",
-            "description": "E-commerce",
-            "imageSrc": "/images/mockups/gewhery.png",
-            "url": "http://demo.biltektasarim.com/?site=gewhery"
-        },
-        {
-            "id": "15",
             "title": "CBR Fragrance",
             "description": "Corporate",
             "imageSrc": "/images/mockups/cbr.png",
             "url": "https://www.cbrfragrances.com/"
         },
         {
+            "id": "15",
+            "title": "E2 Mühendislik",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.e2muhendislik.com/"
+        },
+        {
             "id": "16",
-            "title": "Erkasis",
-            "description": "Corporate",
-            "imageSrc": "/images/mockups/erkasis.png",
-            "url": "https://www.erkasis.com/"
+            "title": "İsmet Özer Yapı",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.ismetozeryapi.com/"
+        },
+        {
+            "id": "17",
+            "title": "Olzvenom",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.olzvenom.com/"
+        },
+        {
+            "id": "18",
+            "title": "Firuzbey",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.firuzbey.com/"
+        },
+        {
+            "id": "19",
+            "title": "BT Konsept",
+            "description": "",
+            "imageSrc": "/images/projects/btkonsept2.png",
+            "url": "https://www.btkonsept.com/"
+        },
+        {
+            "id": "20",
+            "title": "Holdy",
+            "description": "",
+            "imageSrc": "/images/projects/holdy.png",
+            "url": "https://www.holdy.com.tr/"
+        },
+        {
+            "id": "21",
+            "title": "Berrmak",
+            "description": "",
+            "imageSrc": "/images/projects/berrmak2.png",
+            "url": "https://www.berrmak.com/"
+        },
+        {
+            "id": "22",
+            "title": "Fonte",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.fonte.com.tr/"
+        },
+        {
+            "id": "23",
+            "title": "Kurumsal Lig",
+            "description": "",
+            "imageSrc": "/images/projects/kurumsallig.png",
+            "url": "https://www.kurumsallig.com/"
+        },
+        {
+            "id": "24",
+            "title": "Bilardo Shop",
+            "description": "",
+            "imageSrc": "",
+            "url": "http://www.bilardoshop.com/"
+        },
+        {
+            "id": "25",
+            "title": "Can Çapak",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.cancapak.com.tr/"
+        },
+        {
+            "id": "26",
+            "title": "Segment",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.segment.com.tr/"
+        },
+        {
+            "id": "27",
+            "title": "Bilardo Soft",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.bilardosoft.com/"
+        },
+        {
+            "id": "28",
+            "title": "Yibtech",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.yibtech.com/"
+        },
+        {
+            "id": "29",
+            "title": "Vize Keyfi",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.vizekeyfi.com/"
+        },
+        {
+            "id": "30",
+            "title": "S-Link",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.slink.com.tr/"
+        },
+        {
+            "id": "31",
+            "title": "Cihan Lojistik",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.cihanlojistik.com.tr/"
+        },
+        {
+            "id": "32",
+            "title": "Steel 34",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.steel34.de/"
+        },
+        {
+            "id": "33",
+            "title": "Temiz Serigrafi",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.temizserigrafi.com/"
+        },
+        {
+            "id": "34",
+            "title": "Polo Ambalaj",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.poloambalaj.com/"
+        },
+        {
+            "id": "35",
+            "title": "Demak",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.demak.com.tr/"
+        },
+        {
+            "id": "36",
+            "title": "Puntaş",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.puntas.com.tr/"
+        },
+        {
+            "id": "37",
+            "title": "Berrilys",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.berrilys.com/"
+        },
+        {
+            "id": "38",
+            "title": "Hayo Enerji",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.hayo.com.tr/"
+        },
+        {
+            "id": "39",
+            "title": "Saraçlar Mesken",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.saraclarmesken.com/"
+        },
+        {
+            "id": "40",
+            "title": "Ross Butik",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.rossbutik.com/"
+        },
+        {
+            "id": "41",
+            "title": "Eminos Butik",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.eminosbutik.com/"
+        },
+        {
+            "id": "42",
+            "title": "Adam Fabrication",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.adamfabrication.com/"
+        },
+        {
+            "id": "43",
+            "title": "Doç. Dr. Ahmet İslam",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.drahmetislam.com/"
+        },
+        {
+            "id": "44",
+            "title": "Revizyon Rinoplasti",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.revizyonrinoplasti.com/"
+        },
+        {
+            "id": "45",
+            "title": "Stoma Diş",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.stomadis.com/"
+        },
+        {
+            "id": "46",
+            "title": "Zmakina",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.zmakina.com.tr/"
+        },
+        {
+            "id": "47",
+            "title": "Esas YMM",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.esasymm.com/"
+        },
+        {
+            "id": "48",
+            "title": "Eska Floor",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.eskafloor.com/"
+        },
+        {
+            "id": "49",
+            "title": "ÖRS Mimarlık",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.orsmimarlik.com/"
+        },
+        {
+            "id": "50",
+            "title": "CST Kimya",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.cstkimya.com/"
+        },
+        {
+            "id": "51",
+            "title": "Havrano",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.havrano.com/"
+        },
+        {
+            "id": "52",
+            "title": "Güneri Makina",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.gunerimakina.com/"
+        },
+        {
+            "id": "53",
+            "title": "Kaya Yüzey",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.kayayuzey.com/"
+        },
+        {
+            "id": "54",
+            "title": "Nilüfer Çamur",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.nilufercamur.com.tr/"
+        },
+        {
+            "id": "55",
+            "title": "Bota Kimya",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.botakimya.com/"
+        },
+        {
+            "id": "56",
+            "title": "Marinsat",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.marinsat.com/"
+        },
+        {
+            "id": "57",
+            "title": "Alpsan",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.alpsan.com/"
+        },
+        {
+            "id": "58",
+            "title": "Dişsan",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.dissan.com.tr/"
+        },
+        {
+            "id": "59",
+            "title": "Köşk Yapı",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.koskyapi.com/"
+        },
+        {
+            "id": "60",
+            "title": "Pilsan",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.pilsan.com.tr/"
+        },
+        {
+            "id": "61",
+            "title": "Fotech",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.fotech.com.tr/"
+        },
+        {
+            "id": "62",
+            "title": "VSmart",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.vsmart.com.tr/"
+        },
+        {
+            "id": "63",
+            "title": "Semih Saygıner",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.semihsayginer.com.tr/"
+        },
+        {
+            "id": "64",
+            "title": "İzvar",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.izvar.com/"
+        },
+        {
+            "id": "65",
+            "title": "Yurdakul Makina",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.yurdakulmakina.com.tr/"
+        },
+        {
+            "id": "66",
+            "title": "GG Etiket",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.ggetiket.com/"
+        },
+        {
+            "id": "67",
+            "title": "Başak Geri Dönüşüm",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.basakgeridonusum.com.tr/"
+        },
+        {
+            "id": "68",
+            "title": "Bağlar Unlu Mamülleri",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.baglar.com.tr/"
+        },
+        {
+            "id": "69",
+            "title": "Dr. Ümit Özen",
+            "description": "",
+            "imageSrc": "",
+            "url": "https://www.infoman.com.tr/"
         }
-
     ],
     "services": [
         {
             "id": "1",
-            "title": "API Development",
-            "description": "Specialize in building robust and scalable APIs, ensuring seamless integration between the front-end and back-end of your application."
+            "title": "Marketplace integrations",
+            "description": "Order, stock and price sync with Amazon SP-API, Trendyol, Hepsiburada and N11, built and maintained for live stores."
         },
         {
             "id": "2",
-            "title": "Database Management",
-            "description": "Design and manage efficient databases, ensuring data security, integrity, and optimization to keep your application running smoothly."
+            "title": "Payments & ERP",
+            "description": "Payment gateway integrations and ERP data sync, so the storefront, the books and the warehouse agree."
         },
         {
             "id": "3",
-            "title": "Server-Side Development",
-            "description": "Handle all aspects of server-side programming, ensuring your applications perform at their best, with a focus on speed, reliability, and scalability."
+            "title": "Databases & SQL",
+            "description": "Schema design and query optimization on MySQL and PostgreSQL for product-heavy sites and large catalogs."
         },
         {
             "id": "4",
-            "title": "Database Optimization",
-            "description": "Optimize database performance, ensuring your applications run smoothly and efficiently."
+            "title": "Hosting & delivery",
+            "description": "Windows Server, domains, DNS, SSL and mail for 100+ client websites, plus moving legacy PHP projects to Git-based deployment."
         }
     ],
-    "aboutpara": "Passionate Backend Developer with 3+ years of experience building robust, API-driven systems. Specializing in Node.js, Express, and Laravel, I engineer scalable backend architectures with a strong focus on SQL performance and database optimization. Dedicated to delivering clean, production-ready code that ensures high availability and speed.",
+    "aboutpara": "Backend developer with 4+ years of experience in PHP, Node.js and SQL. I build the backend of e-commerce and corporate websites, including marketplace integrations with Amazon SP-API, Trendyol, Hepsiburada and N11. I manage the hosting infrastructure behind 100+ client websites and work directly with clients on project scope.",
     "resume": {
-        "tagline": "👋  I'm a software developer",
-        "description": "As a motivated software developer, I bring a versatile skill set that spans both front-\nend and back-end web development. Well-versed with NodeJS,PHP, MongoDB, Firebase, MySQL, Javascript, ReactJS.",
+        "tagline": "Backend Developer | PHP, Node.js, SQL | E-commerce & Marketplace Integrations",
+        "description": "Backend developer with 4+ years of experience in PHP, Node.js and SQL. I build the backend of e-commerce and corporate websites, including marketplace integrations with Amazon SP-API, Trendyol, Hepsiburada and N11. I manage the hosting infrastructure behind 100+ client websites and work directly with clients on project scope.",
         "experiences": [
             {
                 "id": "1",
-                "dates": "Sept 2023 - Present",
-                "type": "Full Time",
-                "position": "Back End Developer at Biltek Design and Software Inc.",
-                "bullets": "Worked on numerous corporate promotional and e-commerce website projects, Primarily using PHP | AJAX | MySQL | JavaScript."
+                "dates": "Jan 2026 – Present",
+                "type": "Remote",
+                "position": "Backend Engineer",
+                "company": "Biltek Tasarım ve Yazılım A.Ş.",
+                "location": "Istanbul",
+                "bullets": [
+                    "Build and maintain marketplace integrations with Amazon SP-API, Trendyol, Hepsiburada and N11 for order, stock and price sync",
+                    "Manage the hosting infrastructure behind 100+ client websites: Windows Server, domains, DNS, SSL and mail",
+                    "Design and roll out the move of legacy PHP CMS projects to Git-based version control and deployment",
+                    "Develop payment gateway and ERP integrations; write and optimize MySQL queries for product-heavy sites"
+                ]
             },
             {
-                "id": "d495c23b-4f65-479a-9b8a-cfbc1c089725",
-                "dates": "Jan 2022 - August 2022",
-                "type": "Full Time",
-                "position": "Game Developer at MAG Game Studio",
-                "bullets": "Developed hyper-casual hybrid-casual and puzzle games, Primarily using Unity | C# | OOP"
+                "id": "2",
+                "dates": "Sep 2023 – Jan 2026",
+                "type": "Hybrid",
+                "position": "Backend Developer",
+                "company": "Biltek Tasarım ve Yazılım A.Ş.",
+                "location": "Istanbul",
+                "bullets": [
+                    "Developed backend modules for e-commerce and corporate websites on the company's in-house PHP CMS",
+                    "Integrated payment providers and third-party services; designed tables and wrote SQL for new features",
+                    "Resolved bugs and support requests on live client websites"
+                ]
             },
             {
-                "id": "bab4fedc-b7b5-4d4b-aa9c-81cc88db0131",
-                "dates": "Apr 2021 - Sept 2021",
-                "type": "Full Time",
-                "position": "Full-Stack Developer at CTOCKS.",
-                "bullets": "Developed user interfaces and established a connection between database., Primarily using ReactJS | NodeJS | MongoDB"
+                "id": "3",
+                "dates": "Jul 2022 – Sep 2023",
+                "type": "Remote",
+                "position": "Backend-Focused Full Stack Developer",
+                "company": "Freelance",
+                "location": "",
+                "bullets": [
+                    "Built REST APIs with Node.js and Express, MongoDB and MySQL schemas, authentication flows and API integrations"
+                ]
+            },
+            {
+                "id": "4",
+                "dates": "Jan 2022 – Aug 2022",
+                "type": "Remote",
+                "position": "Software Developer",
+                "company": "Mag Game Studio",
+                "location": "",
+                "bullets": [
+                    "Unity, C#, performance optimization"
+                ]
+            },
+            {
+                "id": "5",
+                "dates": "Apr 2021 – Sep 2021",
+                "type": "Remote",
+                "position": "Full Stack Developer Intern",
+                "company": "CTOCKS",
+                "location": "",
+                "bullets": [
+                    "Node.js, MongoDB"
+                ]
             }
         ],
         "education": {
-            "universityName": "",
-            "universityDate": "",
-            "universityPara": ""
+            "universityName": "Atatürk University",
+            "universityDate": "Sep 2026 – Jun 2028 (expected)",
+            "universityPara": "Associate Degree, Computer Programming"
         },
         "languages": [
-            "Javascript",
             "PHP",
+            "JavaScript",
+            "TypeScript",
+            "SQL",
             "C#"
         ],
         "frameworks": [
-            "NodeJS",
-            "Express",
-            "Laravel",
-            "PostgreSQL",
+            "Node.js",
+            "Express.js",
             "MySQL",
+            "PostgreSQL",
             "MongoDB"
         ],
         "others": [
-            "AJAX",
-            "Unity"
+            "Amazon SP-API",
+            "Payment gateways",
+            "Windows Server",
+            "Git"
+        ],
+        "spoken": [
+            {
+                "name": "Turkish",
+                "level": "Native"
+            },
+            {
+                "name": "English",
+                "level": "Upper-intermediate"
+            }
         ]
-    }
+    },
+    "role": "Backend Engineer",
+    "location": "Istanbul, Türkiye",
+    "email": "ridvangulce@gmail.com",
+    "hero": {
+        "status": "Backend Engineer at Biltek · Istanbul, remote",
+        "titleLead": "Backend systems for e-commerce that",
+        "titleAccent": "stay in sync.",
+        "intro": "I'm Rıdvan Gülçe, a backend engineer with 4+ years in PHP, Node.js and SQL. I build marketplace integrations with Amazon SP-API, Trendyol, Hepsiburada and N11, and run the hosting behind 100+ client websites."
+    },
+    "featured": [
+        {
+            "id": "cpe",
+            "title": "Commerce Performance Engine",
+            "summary": "An e-commerce backend for large catalogs, written in raw SQL. Schema, indexing and keyset pagination tuned with EXPLAIN ANALYZE.",
+            "stack": [
+                "Node.js",
+                "PostgreSQL",
+                "Raw SQL"
+            ],
+            "links": [
+                {
+                    "label": "Source",
+                    "url": "https://github.com/ridvangulce/commerce-performance-engine"
+                }
+            ],
+            "snippetTitle": "keyset pagination",
+            "snippet": "SELECT id, name, price\nFROM products\nWHERE (created_at, id) < ($1, $2)\nORDER BY created_at DESC, id DESC\nLIMIT 24;"
+        },
+        {
+            "id": "workout",
+            "title": "Workout Note",
+            "summary": "A workout tracking REST API with JWT and refresh token authentication.",
+            "stack": [
+                "Node.js",
+                "TypeScript",
+                "PostgreSQL",
+                "JWT"
+            ],
+            "links": [
+                {
+                    "label": "Live",
+                    "url": "https://workout-note-rouge.vercel.app/"
+                },
+                {
+                    "label": "Source",
+                    "url": "https://github.com/ridvangulce/workout-note"
+                }
+            ],
+            "snippetTitle": "auth flow",
+            "snippet": "login    ->  access token + refresh token\nrequest  ->  Authorization: Bearer <access>\nexpired  ->  refresh, issue a new access token"
+        }
+    ],
+    "skills": [
+        {
+            "group": "Languages & Backend",
+            "items": [
+                "PHP",
+                "JavaScript",
+                "TypeScript",
+                "SQL",
+                "C#",
+                "Node.js",
+                "Express.js",
+                "REST APIs",
+                "JWT"
+            ]
+        },
+        {
+            "group": "Databases",
+            "items": [
+                "MySQL",
+                "PostgreSQL",
+                "MongoDB",
+                "Database design",
+                "Query optimization"
+            ]
+        },
+        {
+            "group": "Integrations",
+            "items": [
+                "Amazon SP-API",
+                "Trendyol",
+                "Hepsiburada",
+                "N11",
+                "Payment gateways",
+                "ERP data sync"
+            ]
+        },
+        {
+            "group": "Infrastructure & Tools",
+            "items": [
+                "Windows Server",
+                "Web hosting",
+                "DNS",
+                "SSL",
+                "Git",
+                "jQuery",
+                "React"
+            ]
+        }
+    ],
+    "focusLede": "I work directly with clients on project scope, then build and run what sits behind the storefront: the integrations, the data and the servers."
 }

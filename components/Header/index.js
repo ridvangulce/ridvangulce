@@ -1,223 +1,114 @@
-import { Popover } from "@headlessui/react";
 import { useTheme } from "next-themes";
+import Link from "next/link";
 import { useRouter } from "next/router";
 import React, { useEffect, useState } from "react";
-import Button from "../Button";
+import { FiMenu, FiMoon, FiSun, FiX } from "react-icons/fi";
 // Local Data
 import data from "../../data/portfolio.json";
 
-/* eslint-disable @next/next/no-img-element */
-const Header = ({ handleWorkScroll, handleAboutScroll, isBlog }) => {
-  const router = useRouter();
-  const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+const SECTIONS = [
+  { id: "focus", label: "Focus" },
+  { id: "experience", label: "Experience" },
+  { id: "work", label: "Work" },
+  { id: "stack", label: "Stack" },
+];
 
-  const { name, showBlog, showResume } = data;
+// handleWorkScroll / handleAboutScroll / isBlog are accepted for the older
+// pages that still pass them; navigation now uses plain anchors.
+const Header = () => {
+  const router = useRouter();
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  const [stuck, setStuck] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  const onHome = router.pathname === "/";
+  const href = (id) => (onHome ? `#${id}` : `/#${id}`);
 
   useEffect(() => {
     setMounted(true);
+    const onScroll = () => setStuck(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const isDark = resolvedTheme === "dark";
+
   return (
-    <>
-      <Popover className="block tablet:hidden mt-5 relative z-50">
-        {({ open }) => (
-          <>
-            <div className="flex items-center justify-between p-2 laptop:p-0">
-              <h1
-                onClick={() => router.push("/")}
-                className="font-medium p-2 laptop:p-0 link"
-              >
-                {name}.
-              </h1>
+    <header className={`nav ${stuck || open ? "is-stuck" : ""}`}>
+      <div className="wrap nav-inner">
+        <Link href="/">
+          <a className="brand" aria-label={`${data.resume_name}, home`}>
+            <span className="brand-mark">{data.name}</span>
+            <span>{data.resume_name}</span>
+          </a>
+        </Link>
 
-              <div className="flex items-center">
-                {mounted && theme && data.darkMode && (
-                  <Button
-                    onClick={() =>
-                      setTheme(theme === "dark" ? "light" : "dark")
-                    }
-                    classes="relative p-2.5 rounded-full transition-all duration-300 hover:scale-110 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 mr-2"
-                  >
-                    <img
-                      className="h-5 w-5 transition-transform duration-300"
-                      src={`/images/${theme === "dark" ? "moon.svg" : "sun.svg"
-                        }`}
-                      alt={theme === "dark" ? "Dark mode" : "Light mode"}
-                    ></img>
-                  </Button>
-                )}
+        <nav className="nav-links" aria-label="Primary">
+          {SECTIONS.map((s) => (
+            <a key={s.id} className="nav-link" href={href(s.id)}>
+              {s.label}
+            </a>
+          ))}
+          {data.showBlog && (
+            <Link href="/blog">
+              <a className="nav-link">Blog</a>
+            </Link>
+          )}
+          {data.showResume && (
+            <Link href="/resume">
+              <a className="nav-link">Resume</a>
+            </Link>
+          )}
+        </nav>
 
-
-                <Popover.Button>
-                  <img
-                    className="h-5"
-                    src={`/images/${!open
-                      ? mounted && theme === "dark"
-                        ? "menu-white.svg"
-                        : "menu.svg"
-                      : mounted && theme === "light"
-                        ? "cancel.svg"
-                        : "cancel-white.svg"
-                      }`}
-                    alt="Menu"
-                  ></img>
-                </Popover.Button>
-              </div>
-            </div>
-            <Popover.Panel
-              className={`absolute left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-sm p-5 ${theme === "dark" ? "bg-slate-900" : "bg-white"
-                } shadow-2xl rounded-xl border ${theme === "dark" ? "border-slate-700" : "border-gray-200"}`}
+        <div className="nav-actions">
+          {data.darkMode && (
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={() => setTheme(isDark ? "light" : "dark")}
+              aria-label={mounted && isDark ? "Switch to light theme" : "Switch to dark theme"}
             >
-              {!isBlog ? (
-                <div className="flex flex-col gap-2">
-                  <button
-                    onClick={handleWorkScroll}
-                    className={`w-full py-3 px-4 text-left rounded-lg font-medium transition-all duration-200 ${theme === "dark" ? "text-white hover:bg-white/10" : "text-gray-800 hover:bg-gray-100"}`}
-                  >
-                    Work
-                  </button>
-                  <button
-                    onClick={handleAboutScroll}
-                    className={`w-full py-3 px-4 text-left rounded-lg font-medium transition-all duration-200 ${theme === "dark" ? "text-white hover:bg-white/10" : "text-gray-800 hover:bg-gray-100"}`}
-                  >
-                    About
-                  </button>
-                  {showBlog && (
-                    <button
-                      onClick={() => router.push("/blog")}
-                      className={`w-full py-3 px-4 text-left rounded-lg font-medium transition-all duration-200 ${theme === "dark" ? "text-white hover:bg-white/10" : "text-gray-800 hover:bg-gray-100"}`}
-                    >
-                      Blog
-                    </button>
-                  )}
-                  {showResume && (
-                    <button
-                      onClick={() => router.push('/resume')}
-                      className={`w-full py-3 px-4 text-left rounded-lg font-medium transition-all duration-200 ${theme === "dark" ? "text-white hover:bg-white/10" : "text-gray-800 hover:bg-gray-100"}`}
-                    >
-                      Resume
-                    </button>
-                  )}
-                  <button
-                    onClick={() => window.open("mailto:ridvangulce@gmail.com")}
-                    className={`w-full py-3 px-4 text-left rounded-lg font-medium transition-all duration-200 ${theme === "dark" ? "text-white hover:bg-white/10" : "text-gray-800 hover:bg-gray-100"}`}
-                  >
-                    Contact
-                  </button>
-                </div>
-              ) : (
-                <div className="flex flex-col gap-2">
-                  <button
-                    onClick={() => router.push("/")}
-                    className={`w-full py-3 px-4 text-left rounded-lg font-medium transition-all duration-200 ${theme === "dark" ? "text-white hover:bg-white/10" : "text-gray-800 hover:bg-gray-100"}`}
-                  >
-                    Home
-                  </button>
-                  {showBlog && (
-                    <button
-                      onClick={() => router.push("/blog")}
-                      className={`w-full py-3 px-4 text-left rounded-lg font-medium transition-all duration-200 ${theme === "dark" ? "text-white hover:bg-white/10" : "text-gray-800 hover:bg-gray-100"}`}
-                    >
-                      Blog
-                    </button>
-                  )}
-                  {showResume && (
-                    <button
-                      onClick={() => router.push("/resume")}
-                      className={`w-full py-3 px-4 text-left rounded-lg font-medium transition-all duration-200 ${theme === "dark" ? "text-white hover:bg-white/10" : "text-gray-800 hover:bg-gray-100"}`}
-                    >
-                      Resume
-                    </button>
-                  )}
-                  <button
-                    onClick={() => window.open("mailto:ridvangulce@gmail.com")}
-                    className={`w-full py-3 px-4 text-left rounded-lg font-medium transition-all duration-200 ${theme === "dark" ? "text-white hover:bg-white/10" : "text-gray-800 hover:bg-gray-100"}`}
-                  >
-                    Contact
-                  </button>
-                </div>
-              )}
-            </Popover.Panel>
-          </>
-        )}
-      </Popover>
-      <div
-        className={`mt-10 hidden flex-row items-center justify-between sticky top-0 z-50 tablet:flex p-4 rounded-2xl transition-all duration-300 ${theme === "light" ? "glass shadow-sm" : "glass"
-          } dark:text-white`}
-      >
-        <h1
-          onClick={() => router.push("/")}
-          className="font-bold text-3xl cursor-pointer mob:p-2 laptop:p-0 bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary hover:opacity-80 transition-opacity"
-        >
-          {name}.
-        </h1>
-        {!isBlog ? (
-          <div className="flex gap-2">
-            <Button onClick={handleWorkScroll}>Work</Button>
-            <Button onClick={handleAboutScroll}>About</Button>
-            {showBlog && (
-              <Button onClick={() => router.push("/blog")}>Blog</Button>
-            )}
-            {showResume && (
-              <Button
-                onClick={() => router.push("/resume")}
-              >
-                Resume
-              </Button>
-            )}
-
-            <Button onClick={() => window.open("mailto:ridvangulce@gmail.com")}>
-              Contact
-            </Button>
-            {mounted && theme && data.darkMode && (
-              <Button
-                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                classes="relative p-2.5 rounded-full transition-all duration-300 hover:scale-110 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20"
-              >
-                <img
-                  className="h-5 w-5 transition-transform duration-300 hover:rotate-12"
-                  src={`/images/${theme === "dark" ? "moon.svg" : "sun.svg"}`}
-                  alt={theme === "dark" ? "Dark mode" : "Light mode"}
-                ></img>
-              </Button>
-            )}
-          </div>
-        ) : (
-          <div className="flex">
-            <Button onClick={() => router.push("/")}>Home</Button>
-            {showBlog && (
-              <Button onClick={() => router.push("/blog")}>Blog</Button>
-            )}
-            {showResume && (
-              <Button
-                onClick={() => router.push("/resume")}
-                classes="first:ml-1"
-              >
-                Resume
-              </Button>
-            )}
-
-            <Button onClick={() => window.open("mailto:ridvangulce@gmail.com")}>
-              Contact
-            </Button>
-
-            {mounted && theme && data.darkMode && (
-              <Button
-                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                classes="relative p-2.5 rounded-full transition-all duration-300 hover:scale-110 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20"
-              >
-                <img
-                  className="h-5 w-5 transition-transform duration-300 hover:rotate-12"
-                  src={`/images/${theme === "dark" ? "moon.svg" : "sun.svg"}`}
-                  alt={theme === "dark" ? "Dark mode" : "Light mode"}
-                ></img>
-              </Button>
-            )}
-          </div>
-        )}
+              {mounted && isDark ? <FiSun size={17} /> : <FiMoon size={17} />}
+            </button>
+          )}
+          <a className="btn btn-primary btn-sm" href={href("contact")}>
+            Contact
+          </a>
+          <button
+            type="button"
+            className="icon-btn menu-btn"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-label={open ? "Close menu" : "Open menu"}
+          >
+            {open ? <FiX size={18} /> : <FiMenu size={18} />}
+          </button>
+        </div>
       </div>
-    </>
+
+      {open && (
+        <nav className="mobile-menu" aria-label="Mobile">
+          {SECTIONS.map((s) => (
+            <a key={s.id} href={href(s.id)} onClick={() => setOpen(false)}>
+              {s.label}
+            </a>
+          ))}
+          {data.showBlog && (
+            <Link href="/blog">
+              <a onClick={() => setOpen(false)}>Blog</a>
+            </Link>
+          )}
+          {data.showResume && (
+            <Link href="/resume">
+              <a onClick={() => setOpen(false)}>Resume</a>
+            </Link>
+          )}
+        </nav>
+      )}
+    </header>
   );
 };
 

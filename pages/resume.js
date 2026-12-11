@@ -1,130 +1,150 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
+import Head from "next/head";
+import Link from "next/link";
 import { useRouter } from "next/router";
-import Cursor from "../components/Cursor";
+import { FiPrinter } from "react-icons/fi";
 import Header from "../components/Header";
-import ProjectResume from "../components/ProjectResume";
-import Socials from "../components/Socials";
-import Button from "../components/Button";
-import { useTheme } from "next-themes";
+import Footer from "../components/Footer";
 // Data
-import { showResume, resume_name } from "../data/portfolio.json";
-import { resume } from "../data/portfolio.json";
 import data from "../data/portfolio.json";
+
+const toBullets = (bullets) => {
+  if (Array.isArray(bullets)) return bullets;
+  if (typeof bullets === "string" && bullets.trim()) return bullets.split("\n");
+  return [];
+};
 
 const Resume = () => {
   const router = useRouter();
-  const theme = useTheme();
-  const [mount, setMount] = useState(false);
+  const { resume, showResume, resume_name } = data;
 
   useEffect(() => {
-    setMount(true);
     if (!showResume) {
       router.push("/");
     }
-  }, [router]);
+  }, [router, showResume]);
+
+  const links = data.socials.filter((s) => !s.link.startsWith("mailto:"));
+
   return (
-    <>
-      {process.env.NODE_ENV === "development" && (
-        <div className="fixed bottom-6 right-6">
-          <Button onClick={() => router.push("/edit")} type={"primary"}>
-            Edit Resume
-          </Button>
-        </div>
-      )}
-      {data.showCursor && <Cursor />}
-      <div
-        className={`container mx-auto mb-10 ${data.showCursor && "cursor-none"
-          }`}
-      >
-        <Header isBlog />
-        {mount && (
-          <div className="mt-10 w-full flex flex-col items-center">
-            <div
-              className={`w-full glass max-w-4xl p-10 mob:p-5 desktop:p-20 rounded-lg shadow-sm transition-all duration-300 transform`}
-            >
-              <h1 className="text-4xl font-bold text-text-primary">{resume_name}</h1>
-              <h2 className="text-xl mt-5 text-primary font-medium">{resume.tagline}</h2>
-              <h2 className="w-4/5 text-xl mt-5 text-text-secondary opacity-80">
-                {resume.description}
-              </h2>
-              <div className="mt-2">
-                <Socials />
-              </div>
-              <div className="mt-5">
-                <h1 className="text-2xl font-bold">Experience</h1>
-
-                {resume.experiences.map(
-                  ({ id, dates, type, position, bullets }) => (
-                    <ProjectResume
-                      key={id}
-                      dates={dates}
-                      type={type}
-                      position={position}
-                      bullets={bullets}
-                    ></ProjectResume>
-                  )
-                )}
-              </div>
-              {/* <div className="mt-5">
-                <h1 className="text-2xl font-bold">Education</h1>
-                <div className="mt-2">
-                  <h2 className="text-lg">{resume.education.universityName}</h2>
-                  <h3 className="text-sm opacity-75">
-                    {resume.education.universityDate}
-                  </h3>
-                  <p className="text-sm mt-2 opacity-50">
-                    {resume.education.universityPara}
-                  </p>
-                </div>
-              </div> */}
-              <div className="mt-5">
-                <h1 className="text-2xl font-bold">Skills</h1>
-                <div className="flex mob:flex-col desktop:flex-row justify-between">
-                  {resume.languages && (
-                    <div className="mt-2 mob:mt-5">
-                      <h2 className="text-lg text-lg font-bold text-text-primary">Languages</h2>
-                      <ul className="list-disc">
-                        {resume.languages.map((language, index) => (
-                          <li key={index} className="ml-5 py-2 text-text-secondary">
-                            {language}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  {resume.frameworks && (
-                    <div className="mt-2 mob:mt-5">
-                      <h2 className="text-lg text-lg font-bold text-text-primary">Backend Frameworks</h2>
-                      <ul className="list-disc">
-                        {resume.frameworks.map((framework, index) => (
-                          <li key={index} className="ml-5 py-2 text-text-secondary">
-                            {framework}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  {resume.others && (
-                    <div className="mt-2 mob:mt-5">
-                      <h2 className="text-lg text-lg font-bold text-text-primary">Others</h2>
-                      <ul className="list-disc">
-                        {resume.others.map((other, index) => (
-                          <li key={index} className="ml-5 py-2 text-text-secondary">
-                            {other}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
+    <div className="relative">
+      <Head>
+        <title>{`${resume_name} | Resume`}</title>
+        <meta name="description" content={resume.description} />
+        <link rel="icon" href="/images/download-modified.png" />
+      </Head>
+      <div className="backdrop" aria-hidden="true" />
+      <div className="page">
+        <Header />
+        <main className="wrap">
+          <div className="cv-toolbar">
+            <button type="button" className="btn btn-ghost btn-sm" onClick={() => window.print()}>
+              <FiPrinter size={15} /> Print / Save as PDF
+            </button>
           </div>
-        )}
+
+          <article className="cv" style={{ marginTop: 16 }}>
+            <h1 className="cv-name">{resume_name}</h1>
+            <p className="cv-tag">{resume.tagline}</p>
+            <div className="cv-contact">
+              <span>{data.location}</span>
+              <a href={`mailto:${data.email}`}>{data.email}</a>
+              {links.map((s) => (
+                <a key={s.id} href={s.link} target="_blank" rel="noopener noreferrer">
+                  {s.link.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+                </a>
+              ))}
+            </div>
+
+            <section className="cv-section">
+              <h2 className="cv-h">Summary</h2>
+              <p className="cv-p">{resume.description}</p>
+            </section>
+
+            <section className="cv-section">
+              <h2 className="cv-h">Skills</h2>
+              <div className="stack">
+                {data.skills.map((g) => (
+                  <div className="stack-row" key={g.group}>
+                    <div className="stack-group">{g.group}</div>
+                    <div className="cv-p" style={{ marginTop: 0 }}>
+                      {g.items.join(", ")}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="cv-section">
+              <h2 className="cv-h">Experience</h2>
+              <div className="xp">
+                {resume.experiences.map((x) => (
+                  <div className="xp-row" key={x.id}>
+                    <div className="xp-when">{x.dates}</div>
+                    <div>
+                      <h3 className="xp-role">{x.position}</h3>
+                      <div className="xp-org">
+                        {[x.company, x.location, x.type].filter(Boolean).join(" · ")}
+                      </div>
+                      <ul className="xp-list">
+                        {toBullets(x.bullets).map((b, j) => (
+                          <li key={j}>{b}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="cv-section">
+              <h2 className="cv-h">Projects</h2>
+              <div className="xp">
+                {data.featured.map((f) => (
+                  <div className="xp-row" key={f.id}>
+                    <div className="xp-when">{f.stack.join(", ")}</div>
+                    <div>
+                      <h3 className="xp-role">{f.title}</h3>
+                      <p className="cv-p" style={{ marginTop: 6 }}>
+                        {f.summary}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="cv-section">
+              <h2 className="cv-h">Education & Languages</h2>
+              <div className="xp">
+                <div className="xp-row">
+                  <div className="xp-when">{resume.education.universityDate}</div>
+                  <div>
+                    <h3 className="xp-role">{resume.education.universityPara}</h3>
+                    <div className="xp-org">{resume.education.universityName}</div>
+                  </div>
+                </div>
+                <div className="xp-row">
+                  <div className="xp-when">Languages</div>
+                  <div className="cv-p" style={{ marginTop: 0 }}>
+                    {resume.spoken.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(", ")}
+                  </div>
+                </div>
+              </div>
+            </section>
+          </article>
+        </main>
+        <Footer />
       </div>
-    </>
+
+      {process.env.NODE_ENV === "development" && (
+        <Link href="/edit">
+          <a className="btn btn-ghost btn-sm dev-edit" style={{ background: "var(--surface)" }}>
+            Edit resume
+          </a>
+        </Link>
+      )}
+    </div>
   );
 };
 
