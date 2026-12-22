@@ -1,88 +1,22 @@
-# 👋 Hi, I'm Rıdvan Gülçe
+# Rıdvan Gülçe
 
-I’m a **Back-End focused Software Developer** with 3+ years of experience building scalable APIs and database-driven applications.
+Backend engineer in Istanbul. I work with PHP, Node.js and SQL, mostly on e-commerce.
 
-I specialize in **Node.js & Laravel ecosystems**, focusing on clean architecture, performance, and maintainable systems.
+At Biltek I build and maintain marketplace integrations (Amazon SP-API, Trendyol, Hepsiburada, N11) that keep orders, stock and prices in sync, along with payment gateway and ERP integrations. I also look after the hosting for 100+ client websites.
 
-I enjoy turning ideas into production-ready backends and continuously improving through real-world projects.
+### Projects
 
----
+- **[commerce-performance-engine](https://github.com/ridvangulce/commerce-performance-engine)**: e-commerce backend in raw SQL, no ORM. Seeds 100k products and 200k orders to work on indexing, full-text search and transactional checkout. Node.js, PostgreSQL
+- **[workout-note](https://github.com/ridvangulce/workout-note)**: workout and nutrition tracker with JWT auth, rate limiting and a test suite. Node.js, Express, PostgreSQL ([live](https://workout-note-rouge.vercel.app))
 
-## 🧠 About Me
+### Open source
 
-- 💼 Back-End Developer (3+ years)
-- ⚙️ API Development & Integration
-- 🗄️ Database Design & Optimization
-- 🚀 Interested in SaaS & product-driven development
-- 📈 Always learning by building real projects
+Getting into open source around Node.js job queues and PostgreSQL. Most recently I reproduced a [Queue.close() bug in BullMQ](https://github.com/taskforcesh/bullmq/issues/5398) and tested the open fix for it.
 
----
+### Tools I use
 
-## 🛠 Tech Stack
+PHP, Node.js, TypeScript, Express, PostgreSQL, MySQL, MongoDB, Docker, Git
 
-### Languages
-- JavaScript
-- PHP
----
+### Contact
 
-### Backend Frameworks & Runtime
-- Node.js
-- Express.js
----
-
-### Databases
-- PostgreSQL
-- MySQL
-- MongoDB
-
----
-
-### Frontend (when needed)
-- React.js
-- Next.js
-- AJAX
-
----
-
-### Tools & Practices
-- RESTful API Design
-- JWT Authentication
-- Clean Architecture
-- Git & GitHub
-- Performance Optimization
-- Database Query Optimization
-
----
-
-## 🚧 What I’m Working On
-
-- Building API-first backend systems
-- Improving Laravel & Node.js architecture skills
-- Designing scalable PostgreSQL schemas
-- Developing side projects with real production patterns
-- Exploring DevOps & deployment workflows
-
----
-
-## 📌 Side Projects & Experiments
-
-I frequently build:
-
-- Backend APIs with authentication & role management  
-- Database-heavy applications  
-- Admin dashboards & internal tools  
-- SaaS-style prototypes  
-
-(Some projects are private or still in progress 👀)
-
----
-
-## 📫 Connect With Me
-
-- GitHub: https://github.com/ridvangulce
-
----
-
-> “Consistency beats motivation.”
-
-— Rıdvan
+[ridvangulce.vercel.app](https://ridvangulce.vercel.app) · [LinkedIn](https://www.linkedin.com/in/ridvangulce/)
