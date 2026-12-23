@@ -6,12 +6,19 @@ At Biltek I build and maintain marketplace integrations (Amazon SP-API, Trendyol
 
 ### Projects
 
+- **[vendure-plugin-iyzico](https://github.com/ridvangulce/vendure-plugin-iyzico)**: iyzico payments for Vendure shops, with 3D Secure, payment notifications and full refunds. Records a payment once even when its notifications arrive at the same time. TypeScript, NestJS, PostgreSQL
 - **[commerce-performance-engine](https://github.com/ridvangulce/commerce-performance-engine)**: e-commerce backend in raw SQL, no ORM. Seeds 100k products and 200k orders to work on indexing, full-text search and transactional checkout. Node.js, PostgreSQL
 - **[workout-note](https://github.com/ridvangulce/workout-note)**: workout and nutrition tracker with JWT auth, rate limiting and a test suite. Node.js, Express, PostgreSQL ([live](https://workout-note-rouge.vercel.app))
 
 ### Open source
 
-Getting into open source around Node.js job queues and PostgreSQL. Most recently I reproduced a [Queue.close() bug in BullMQ](https://github.com/taskforcesh/bullmq/issues/5398) and tested the open fix for it.
+I work on payments, job queues and PostgreSQL tooling in Node.js. Pull requests in review:
+
+- **Vendure**: [refunds that a payment provider has not confirmed yet](https://github.com/vendurehq/vendure/pull/6643) no longer end in an error
+- **Vendure**: [cleaning up finished BullMQ jobs](https://github.com/vendurehq/vendure/pull/6631) only removes the queues and dates you asked for
+- **pg-boss**: [the CLI rejects an invalid port](https://github.com/timgit/pg-boss/pull/1083) instead of connecting to the default one
+
+I also reproduced a [Queue.close() bug in BullMQ](https://github.com/taskforcesh/bullmq/issues/5398) and tested the open fix for it.
 
 ### Tools I use
 
